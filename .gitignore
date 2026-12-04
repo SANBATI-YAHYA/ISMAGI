@@ -8,7 +8,6 @@
 !LANGAGE_C#/
 !YAHYA.jpg
 !C/
-!C/Programation_Modulaire/
 !C/Programation_Modulaire/X_011_Tp3/
 !C/Programation_Modulaire/X_011_Tp3/gestion_ecole/
 !C/Programation_Modulaire/X_011_Tp3/gestion_ecole/README.md
@@ -16,3 +15,4 @@
 !C/Programation_Modulaire/X_011_Tp3/gestion_ecole/include/*.h
 !C/Programation_Modulaire/X_011_Tp3/gestion_ecole/src/
 !C/Programation_Modulaire/X_011_Tp3/gestion_ecole/src/*.c
+!C/Programation_Modulaire/**
