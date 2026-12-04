@@ -1,4 +1,4 @@
-# Cours de Dénombrement
+
 
 ## 3) Listes avec répétition
 
@@ -358,3 +358,266 @@ $$P(A \cup B) = P(A) + P(B) = \frac{1}{6} + \frac{1}{6} = \frac{2}{6} = \frac{1}
 * **Croissance de la probabilité :**
   Si $A \subset B$, alors :
   $$P(A) \le P(B) \quad \text{et} \quad P(B \setminus A) = P(B) - P(A)$$
+
+## 3. Univers fini et équiprobabilité
+
+### 1. Univers fini
+Un **univers** $\Omega$ est dit **fini** lorsqu'il comporte un nombre fini (limité) d'issues possibles :
+$$\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}$$
+
+Le nombre total d'issues de cet univers est son cardinal, noté $\text{Card}(\Omega) = n$.
+
+**Exemple :** Lors du lancer d'un dé cubique, l'univers est $\Omega = \{1, 2, 3, 4, 5, 6\}$, donc $\text{Card}(\Omega) = 6$.
+
+---
+
+### 2. Définition d'une probabilité sur un univers fini (Proposition)
+Sur un univers fini $\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}$, une probabilité $P$ est entièrement déterminée par la donnée des probabilités des événements élémentaires :
+$$p_i = P(\{\omega_i\}) \quad \text{pour tout } i \in \{1, \dots, n\}$$
+
+Ces nombres $p_i$ doivent impérativement vérifier les deux conditions suivantes :
+1. **Positivité et encadrement :** $0 \le p_i \le 1$ pour tout $i \in \{1, \dots, n\}$.
+2. **Normalisation (somme égale à $1$) :**
+   $$\sum_{i=1}^{n} p_i = p_1 + p_2 + \dots + p_n = 1$$
+
+La probabilité de tout événement $A \subset \Omega$ est alors égale à la somme des probabilités des issues qui le composent :
+$$P(A) = \sum_{\omega_i \in A} P(\{\omega_i\})$$
+
+---
+
+### 3. Situation d'équiprobabilité
+
+#### Définition
+Il y a **équiprobabilité** lorsque toutes les issues de l'univers fini $\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}$ ont exactement la **même probabilité** de se réaliser.
+
+Puisque $\sum_{i=1}^{n} p_i = 1$ et que toutes les probabilités $p_i$ sont égales ($p_1 = p_2 = \dots = p_n = p$), on a $n \times p = 1$, d'où :
+$$p_i = \frac{1}{n} = \frac{1}{\text{Card}(\Omega)}$$
+
+*Indices dans un énoncé indiquant l'équiprobabilité :* « dé équilibré / non pipé », « pièce équilibrée », « tirage au hasard », « boules indiscernables au toucher », « jeu bien battu ».
+
+#### Formule fondamentale de l'équiprobabilité
+En situation d'équiprobabilité, la probabilité d'un événement $A$ quelconque est donnée par le rapport entre le nombre de cas favorables et le nombre de cas possibles :
+$$P(A) = \frac{\text{Card}(A)}{\text{Card}(\Omega)} = \frac{\text{Nombre de cas favorables}}{\text{Nombre de cas possibles}}$$
+
+> **Attention :** Cette formule n'est valable **que** dans le cas d'une équiprobabilité. Si les issues n'ont pas la même probabilité (par exemple un dé pipé), il faut revenir à la somme des probabilités des issues de $A$.
+
+#### Exemple d'application
+On lance un dé cubique équilibré ($\Omega = \{1, 2, 3, 4, 5, 6\}$, donc $\text{Card}(\Omega) = 6$). Comme le dé est équilibré, il y a équiprobabilité et chaque face a une probabilité de $\frac{1}{6}$.
+
+* **Calculer la probabilité de l'événement $A$ : « obtenir un nombre pair ».**
+  On a $A = \{2, 4, 6\}$, donc $\text{Card}(A) = 3$.
+  $$P(A) = \frac{\text{Card}(A)}{\text{Card}(\Omega)} = \frac{3}{6} = \frac{1}{2} = 0,5$$
+
+* **Calculer la probabilité de l'événement $B$ : « obtenir un nombre strictement inférieur à $4$ ».**
+  On a $B = \{1, 2, 3\}$, donc $\text{Card}(B) = 3$.
+  $$P(B) = \frac{\text{Card}(B)}{\text{Card}(\Omega)} = \frac{3}{6} = \frac{1}{2} = 0,5$$
+  ## Exercice d'application : Lancer de deux dés équilibrés
+
+### Énoncé
+On lance simultanément deux dés cubiques équilibrés (ou un même dé deux fois de suite). On cherche à calculer la probabilité des événements suivants :
+1. Obtenir une somme égale à $7$.
+2. Obtenir une somme égale à $8$.
+3. Obtenir **au moins un $6$**.
+
+---
+
+### 1. Détermination de l'univers $\Omega$ et équiprobabilité
+Chaque dé possède $6$ faces numérotées de $1$ à $6$. Une issue de cette expérience est un couple $(x, y)$ où $x$ est le résultat du premier dé et $y$ celui du deuxième dé :
+$$\Omega = \{(x, y) \mid x \in \{1, 2, 3, 4, 5, 6\} \text{ et } y \in \{1, 2, 3, 4, 5, 6\}\}$$
+
+Le nombre total d'issues possibles est :
+$$\text{Card}(\Omega) = 6 \times 6 = 36$$
+
+> **Remarque importante :** L'ordre des dés compte : le couple $(2, 5)$ est distinct du couple $(5, 2)$. Comme les dés sont équilibrés, il y a **équiprobabilité** et chaque issue a une probabilité de $\frac{1}{36}$.
+
+---
+
+### 2. Probabilité d'obtenir une somme égale à $7$
+Soit l'événement $A$ : « la somme des deux dés est égale à $7$ ». Les couples $(x, y) \in \Omega$ vérifiant $x + y = 7$ sont :
+$$A = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$$
+
+On dénombre $\text{Card}(A) = 6$ cas favorables. Par équiprobabilité :
+$$P(A) = \frac{\text{Card}(A)}{\text{Card}(\Omega)} = \frac{6}{36} = \frac{1}{6}$$
+
+---
+
+### 3. Probabilité d'obtenir une somme égale à $8$
+Soit l'événement $B$ : « la somme des deux dés est égale à $8$ ». Les couples $(x, y) \in \Omega$ vérifiant $x + y = 8$ sont :
+$$B = \{(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\}$$
+
+On dénombre $\text{Card}(B) = 5$ cas favorables. Par équiprobabilité :
+$$P(B) = \frac{\text{Card}(B)}{\text{Card}(\Omega)} = \frac{5}{36}$$
+
+---
+
+### 4. Probabilité d'obtenir au moins un $6$
+Soit l'événement $C$ : « obtenir au moins un $6$ » (c'est-à-dire un seul $6$ ou deux $6$). Les couples $(x, y) \in \Omega$ comportant au moins un $6$ sont :
+* Avec un $6$ en deuxième position : $(1, 6), (2, 6), (3, 6), (4, 6), (5, 6)$ ($5$ couples)
+* Avec un $6$ en première position : $(6, 1), (6, 2), (6, 3), (6, 4), (6, 5)$ ($5$ couples)
+* Avec deux $6$ : $(6, 6)$ ($1$ couple)
+
+Soit :
+$$C = \{(1, 6), (2, 6), (3, 6), (4, 6), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)\}$$
+
+On dénombre $\text{Card}(C) = 11$ cas favorables. Par équiprobabilité :
+$$P(C) = \frac{\text{Card}(C)}{\text{Card}(\Omega)} = \frac{11}{36}$$
+
+---
+
+### 5. Synthèse des résultats
+
+| Événement | Cas favorables $\text{Card}$ | Probabilité $P$ | Valeur simplifiée |
+| :--- | :---: | :---: | :---: |
+| **Somme $= 7$** ($A$) | $6$ | $\frac{6}{36}$ | $\frac{1}{6}$ |
+| **Somme $= 8$** ($B$) | $5$ | $\frac{5}{36}$ | $\frac{5}{36}$ |
+| **Au moins un $6$** ($C$) | $11$ | $\frac{11}{36}$ | $\frac{11}{36}$ |
+## 4. Probabilités conditionnelles
+
+### 1. Pourquoi utilise-t-on la probabilité conditionnelle ?
+Lorsqu'on obtient une information supplémentaire sur la réalisation d'un événement $B$, l'ensemble des issues possibles se restreint à $B$ : on change d'univers de référence.
+
+**Exemple introductif :**
+Dans une classe de $30$ étudiants :
+* $18$ pratiquent le football (dont $10$ pratiquent également le basket-ball) ;
+* $12$ ne pratiquent pas le football.
+
+Si l'on choisit un étudiant au hasard et que l'on **sait déjà** qu'il pratique le football (événement $B$), on ne regarde plus l'ensemble des $30$ étudiants, mais uniquement le sous-groupe des $18$ footballeurs. Parmi eux, $10$ jouent au basket-ball (événement $A$). La probabilité qu'il pratique le basket-ball sachant qu'il joue au football est donc :
+$$P(A \mid B) = \frac{10}{18} = \frac{5}{9}$$
+
+---
+
+### 2. Définition
+Soient $A$ et $B$ deux événements d'un espace probabilisé $(\Omega, \mathcal{A}, P)$, avec $P(B) > 0$.
+
+La **probabilité conditionnelle** de $A$ sachant $B$, notée $P(A \mid B)$ (ou parfois $P_B(A)$), est la probabilité que l'événement $A$ se réalise lorsqu'on sait que l'événement $B$ est déjà réalisé.
+
+---
+
+### 3. Formule et conséquences
+Pour tout événement $B$ tel que $P(B) > 0$ :
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+
+* $P(A \mid B)$ : probabilité conditionnelle de $A$ sachant $B$ (événement cherché).
+* $B$ : événement conditionnant (information connue / déjà réalisé).
+* $A \cap B$ : réalisation simultanée des événements $A$ et $B$.
+
+#### Formules utiles à retenir
+* **Probabilité d'une intersection (formule des probabilités composées) :**
+  $$P(A \cap B) = P(B) \times P(A \mid B) = P(A) \times P(B \mid A) \quad (\text{si } P(A) > 0 \text{ et } P(B) > 0)$$
+
+* **Lien avec l'équiprobabilité (sur un univers fini) :**
+  Lorsque toutes les issues de $\Omega$ sont équiprobables, la restriction à $B$ conserve l'équiprobabilité :
+  $$P(A \mid B) = \frac{\text{Card}(A \cap B)}{\text{Card}(B)}$$
+
+* **Propriétés de stabilité :** Pour $B$ fixé avec $P(B) > 0$, l'application $A \mapsto P(A \mid B)$ est une véritable probabilité sur $(\Omega, \mathcal{A})$. On a notamment :
+  * $P(\Omega \mid B) = 1$
+  * $P(A^c \mid B) = 1 - P(A \mid B)$
+  * Si $A_1 \cap A_2 = \varnothing$, alors $P(A_1 \cup A_2 \mid B) = P(A_1 \mid B) + P(A_2 \mid B)$
+
+---
+
+### 4. Repères dans les énoncés d'examen
+Certaines expressions signalent généralement une probabilité conditionnelle :
+* *« ... sachant que ... »*
+* *« ... étant donné que ... »*
+* *« ... on sait que ... »*
+* *« ... à condition que ... »*
+* *« ... parmi ceux qui ... »*
+
+> **À retenir :** Une probabilité simple $P(A)$ évalue la chance de $A$ dans l'univers global $\Omega$, tandis qu'une probabilité conditionnelle $P(A \mid B)$ évalue la chance de $A$ une fois le cadre restreint à la réalisation de $B$.
+## 5. Formule des probabilités totales
+
+### 1. Système complet d'événements (Partition de l'univers)
+Avant d'énoncer le théorème, il faut définir la notion de **système complet d'événements**.
+
+Une famille finie ou dénombrable d'événements $(B_1, B_2, \dots, B_n)$ de $\mathcal{A}$ forme un **système complet d'événements** de $\Omega$ si les trois conditions suivantes sont réunies :
+1. **Événements non impossibles :** Pour tout $i \in \{1, \dots, n\}$, $P(B_i) > 0$.
+2. **Incompatibilité deux à deux :** Les événements sont disjoints deux à deux, c'est-à-dire $B_i \cap B_j = \varnothing$ pour tout $i \neq j$.
+3. **Recouvrement de l'univers :** Leur union forme l'univers entier :
+   $$\bigcup_{i=1}^{n} B_i = B_1 \cup B_2 \cup \dots \cup B_n = \Omega$$
+
+> **Cas particulier très fréquent :** Pour tout événement $B$ tel que $0 < P(B) < 1$, le couple $(B, B^c)$ forme toujours un système complet d'événements de $\Omega$.
+
+---
+
+### 2. Théorème : Formule des probabilités totales
+
+#### Énoncé
+Soit $(B_1, B_2, \dots, B_n)$ un système complet d'événements de $\Omega$ (avec $P(B_i) > 0$ pour tout $i$). Alors, pour tout événement $A \in \mathcal{A}$, la probabilité de $A$ est égale à :
+
+$$P(A) = \sum_{i=1}^{n} P(A \cap B_i) = \sum_{i=1}^{n} P(B_i) \times P(A \mid B_i)$$
+
+En développant la somme :
+$$P(A) = P(B_1)P(A \mid B_1) + P(B_2)P(A \mid B_2) + \dots + P(B_n)P(A \mid B_n)$$
+
+#### Cas particulier à deux événements $(B, B^c)$
+Si l'on décompose selon un événement $B$ et son contraire $B^c$ :
+$$P(A) = P(B) \times P(A \mid B) + P(B^c) \times P(A \mid B^c)$$
+
+---
+
+### 3. Représentation par arbre pondéré (Aide visuelle)
+Pour retrouver facilement la formule en examen, on additionne les produits des probabilités le long de tous les chemins qui mènent à $A$ :
+
+```mermaid
+flowchart LR
+    O(("Ω")) -->|"0.50"| S1["S₁"]
+    O -->|"0.30"| S2["S₂"]
+    O -->|"0.20"| S3["S₃"]
+
+    S1 -->|"0.02"| E1["<b>E</b>"]
+    S1 -->|"0.98"| Ec1["Eᶜ"]
+
+    S2 -->|"0.04"| E2["<b>E</b>"]
+    S2 -->|"0.96"| Ec2["Eᶜ"]
+
+    S3 -->|"0.05"| E3["<b>E</b>"]
+    S3 -->|"0.95"| Ec3["Eᶜ"]
+
+    style E1 fill:#ff7f00,stroke:#2a211a,color:#ffffff
+    style E2 fill:#ff7f00,stroke:#2a211a,color:#ffffff
+    style E3 fill:#ff7f00,stroke:#2a211a,color:#ffffff
+```
+## 6. Indépendance d'événements
+
+### 1. Intuition et signification
+Deux événements sont dits **indépendants** lorsque la réalisation (ou non-réalisation) de l'un n'a aucune influence sur la probabilité de réalisation de l'autre. Autrement dit, savoir que $B$ est réalisé ne change pas la chance que $A$ se produise.
+
+**Exemple intuitif :**
+* Événement $A$ : « il pleut à Settat aujourd'hui ».
+* Événement $B$ : « obtenir Face lors du lancer d'une pièce équilibrée ».
+
+Le fait qu'il pleuve ne modifie en rien la probabilité d'obtenir Face : les deux événements sont indépendants.
+
+---
+
+### 2. Définition formelle
+Soient $A$ et $B$ deux événements d'un espace probabilisé $(\Omega, \mathcal{A}, P)$. On dit que $A$ et $B$ sont **indépendants** si et seulement si :
+$$P(A \cap B) = P(A) \times P(B)$$
+
+* **Lien avec la probabilité conditionnelle :** Si $P(B) > 0$, l'indépendance de $A$ et $B$ équivaut à :
+  $$P(A \mid B) = P(A)$$
+  (et de même, si $P(A) > 0$, $P(B \mid A) = P(B)$).
+
+* **Indépendance mutuelle d'une famille d'événements :** Des événements $A_1, A_2, \dots, A_n$ sont mutuellement indépendants lorsque la probabilité de toute intersection d'entre eux est égale au produit de leurs probabilités :
+  $$P\left(\bigcap_{i=1}^{n} A_i\right) = \prod_{i=1}^{n} P(A_i)$$
+
+---
+
+### 3. Vigilance : Indépendance vs Incompatibilité (événements disjoints)
+En examen, il ne faut jamais confondre **deux événements indépendants** et **deux événements incompatibles (disjoints)** :
+
+| Critère | Événements indépendants | Événements incompatibles (disjoints) |
+| :--- | :--- | :--- |
+| **Idée clé** | L'un n'influence pas la probabilité de l'autre | Ils ne peuvent pas se réaliser en même temps |
+| **Intersection** | $P(A \cap B) = P(A) \times P(B)$ | $A \cap B = \varnothing \implies P(A \cap B) = 0$ |
+| **Exemple** | Lancer deux fois un dé équilibré et observer chaque lancer | Obtenir un nombre pair et un nombre impair sur un seul lancer de dé |
+
+> **Point crucial :** Deux événements de probabilité non nulle ne peuvent pas être à la fois incompatibles et indépendants. En effet, s'ils sont incompatibles, $P(A \cap B) = 0$, alors que s'ils sont indépendants, $P(A \cap B) = P(A)P(B) > 0$.
+
+---
+
+### 4. Utilité avec la formule des probabilités totales
+Lorsque les événements considérés sont indépendants, les calculs se simplifient : au lieu de chercher ou d'estimer une probabilité conditionnelle $P(A \mid B_i)$, on remplace directement $P(A \mid B_i)$ par $P(A)$, puisque la réalisation de $B_i$ ne modifie pas la probabilité de $A$ :
+$$P(A) = \sum_{i=1}^{n} P(B_i) \times P(A \mid B_i) = \sum_{i=1}^{n} P(B_i) \times P(A) = P(A) \sum_{i=1}^{n} P(B_i) = P(A)$$
+    
