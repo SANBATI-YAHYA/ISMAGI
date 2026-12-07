@@ -621,3 +621,51 @@ En examen, il ne faut jamais confondre **deux événements indépendants** et **
 Lorsque les événements considérés sont indépendants, les calculs se simplifient : au lieu de chercher ou d'estimer une probabilité conditionnelle $P(A \mid B_i)$, on remplace directement $P(A \mid B_i)$ par $P(A)$, puisque la réalisation de $B_i$ ne modifie pas la probabilité de $A$ :
 $$P(A) = \sum_{i=1}^{n} P(B_i) \times P(A \mid B_i) = \sum_{i=1}^{n} P(B_i) \times P(A) = P(A) \sum_{i=1}^{n} P(B_i) = P(A)$$
     
+
+    ## 4. Probabilités conditionnelles
+
+### 1. Définition et principe
+Soient $A$ et $B$ deux événements d'un espace probabilisé $(\Omega, \mathcal{A}, P)$, avec $P(B) > 0$.
+
+La **probabilité conditionnelle** de $A$ sachant $B$, notée $P(A \mid B)$ (ou $P_B(A)$), est la probabilité que l'événement $A$ se réalise lorsqu'on sait que l'événement $B$ est déjà réalisé.
+
+* **Principe fondamental :** Lorsqu'on sait que l'événement $B$ s'est produit, on restreint l'univers des possibles $\Omega$ aux seules issues appartenant à $B$.
+
+---
+
+### 2. Formule mathématique
+Pour tout événement $B$ tel que $P(B) > 0$ :
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+
+* $A$ : l'événement dont on cherche la probabilité.
+* $B$ : l'événement conditionnant (déjà réalisé).
+* $A \cap B$ : la réalisation simultanée des événements $A$ et $B$.
+
+#### Conséquences et formules dérivées
+* **Probabilité d'une intersection (formule des probabilités composées) :**
+  $$P(A \cap B) = P(B) \times P(A \mid B) = P(A) \times P(B \mid A) \quad (\text{si } P(A) > 0 \text{ et } P(B) > 0)$$
+
+* **Cas d'équiprobabilité sur un univers fini :**
+  $$P(A \mid B) = \frac{\text{Card}(A \cap B)}{\text{Card}(B)}$$
+
+---
+
+### 3. Exemple d'application : Lancer d'un dé cubique équilibré
+On lance un dé cubique équilibré ($\Omega = \{1, 2, 3, 4, 5, 6\}$). On considère les deux événements suivants :
+* $A$ : « obtenir le numéro $6$ », soit $A = \{6\}$.
+* $B$ : « obtenir un nombre pair », soit $B = \{2, 4, 6\}$.
+
+**Question :** Sachant que le résultat obtenu est un nombre pair, quelle est la probabilité d'avoir obtenu un $6$ ?
+
+#### Résolution
+1. **Par raisonnement direct (restriction de l'univers) :**
+   Sachant que $B$ est réalisé, les seules issues possibles sont $\{2, 4, 6\}$ ($\text{Card}(B) = 3$). Parmi ces trois issues équiprobables, une seule réalise $A$ (l'issue $6$). Donc :
+   $$P(A \mid B) = \frac{1}{3}$$
+
+2. **Par application de la formule :**
+   * $A \cap B = \{6\} \cap \{2, 4, 6\} = \{6\}$, d'où $P(A \cap B) = \frac{1}{6}$.
+   * $P(B) = \frac{3}{6} = \frac{1}{2}$.
+   * Ainsi :
+     $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{1/6}{3/6} = \mathbf{\frac{1}{3}}$$
+
+> **À retenir pour l'examen :** Une probabilité simple $P(A)$ se calcule par rapport à l'univers global $\Omega$, tandis qu'une probabilité conditionnelle $P(A \mid B)$ se calcule en prenant l'événement connu $B$ comme nouvel univers de référence.
