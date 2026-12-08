@@ -1,0 +1,7 @@
+id_pays,pays,code_fifa,id_continent,organisation,qualification_automatique
+1,Maroc,MAR,1,Organisation principale,Oui
+2,Portugal,POR,2,Organisation principale,Oui
+3,Espagne,ESP,2,Organisation principale,Oui
+4,Uruguay,URU,3,Célébration du centenaire,Oui
+5,Argentine,ARG,3,Célébration du centenaire,Oui
+6,Paraguay,PAR,3,Célébration du centenaire,Oui
